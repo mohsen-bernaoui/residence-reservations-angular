@@ -1,35 +1,12 @@
-<div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
-    <form style="width: 500px; height: 500px;">
-        <div class="form-group" >
-          <label for="exampleInputIdBloc">Id Reservation</label>
-          <input type="text" class="form-control" id="exampleInputIdBloc" aria-describedby="idHelp" placeholder="ID Reservation" name="idReservation" [(ngModel)]="reservation.idReservation" required >
-          <small id="idHelp" class="form-text text-muted">We'll never share your id with anyone else.</small>
-        </div>
-        <hr>
-        <div *ngIf="idReservation.invalid && idReservation.touched">
-            <div *ngIf="idReservation.errors['pattern']">
-                afficher les lettres
-            </div>
-            <div *ngIf="idReservation.errors['required']">
-            les champs sont obligatoire
-            </div>
-        </div>
-        <div class="form-group" >
-            <label for="exampleInputNomBloc">Date Reservation</label>
-            <input type="date" class="form-control" id="exampleInputNomBloc" aria-describedby="NomHelp" placeholder="DAte Reservation" #Nomreservation="" ngModel required name="NomBloc" pattern="[a-zA-Z ]*"> 
-            <div class="alert alert-danger" >
-                Ce champ est oligatoire!
-            </div>
-        </div>
-        <hr>
-        <div class="form-group">
-            <label for="exampleInputCapaciteBloc">Capacite Reservation</label> <hr>
-                <input type="radio" aria-label="Radio button for following text input" id="radio">           
-                <label for="radio">Valide</label><br>
-                <input type="radio" aria-label="Radio button for following text input" id="radio">
-                <label for="radio"> non Valide</label><br>
-        </div>
-        <hr>
-        <button type="submit" class="btn btn-outline-success">Ajouter</button>
-      </form>
-</div>
+<form #form="ngForm" (ngSubmit)="add(form)">
+  <p>
+    <label for="annee">Année universitaire</label>
+    <input id="annee" type="date" name="anneeUniversitaire" ngModel required>
+  </p>
+  <p>
+    <label for="valide">Valide</label>
+    <input id="valide" type="checkbox" name="estValide" ngModel>
+  </p>
+  <p role="alert" *ngIf="error">{{ error }}</p>
+  <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Ajouter</button>
+</form>

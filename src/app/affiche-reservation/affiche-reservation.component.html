@@ -1,31 +1,19 @@
+<p role="alert" *ngIf="error">{{ error }}</p>
 <table class="table">
-    <thead class="thead-dark bg-dark">
-      <tr>
-        <th scope="col">#</th>
-        <th scope="col">Id Reservation</th>
-        <th scope="col">Id Etudiant</th> 
-        <th scope="col">Nom Universite</th>
-        <th scope="col">Nom Foyer</th>
-        <th scope="col">Nom Bloc</th>
-        <th scope="col">Type de Chambre</th>            
-        <th scope="col">Delete</th>
-        <th scope="col">Update</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">1</th>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>@mdo</td>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>
-            <button class="btn btn-outline-danger" routerLink="/SupprimerB">Delete</button>
-        </td>
-        <td>
-          <button class="btn btn-outline-secondary" routerLink="/ModifierB">Update</button>
-         </td>
-      </tr>
-    </tbody>
-  </table>
+  <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Année universitaire</th>
+      <th scope="col">Valide</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let reservation of reservations">
+      <td>{{ reservation.idReservation }}</td>
+      <td>{{ reservation.anneeUniversitaire | date: 'mediumDate' }}</td>
+      <td>{{ reservation.estValide ? 'Oui' : 'Non' }}</td>
+      <td><button class="btn btn-outline-secondary" type="button" (click)="remove(reservation.idReservation)">Supprimer</button></td>
+    </tr>
+  </tbody>
+</table>

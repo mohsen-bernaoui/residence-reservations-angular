@@ -1,11 +1,5 @@
-export class Reservation {
+export interface Reservation {
   idReservation: number;
-  anneeUniversitaire: Date;
+  anneeUniversitaire: string;
   estValide: boolean;
-
-  constructor(idReservation: number, anneeUniversitaire: Date, estValide: boolean) {
-    this.idReservation = idReservation;
-    this.anneeUniversitaire = anneeUniversitaire;
-    this.estValide = estValide;
-  }
 }
