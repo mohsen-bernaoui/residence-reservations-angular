@@ -1,12 +1,23 @@
-<form #form="ngForm" (ngSubmit)="add(form)">
-  <p>
-    <label for="annee">Année universitaire</label>
+<div class="page-head">
+  <div>
+    <h1>Nouvelle réservation</h1>
+    <p>Choisissez l'année universitaire.</p>
+  </div>
+</div>
+
+<div class="alert" role="alert" *ngIf="error">{{ error }}</div>
+
+<form class="card form" #form="ngForm" (ngSubmit)="add(form)">
+  <label for="annee">
+    Année universitaire
     <input id="annee" type="date" name="anneeUniversitaire" ngModel required>
-  </p>
-  <p>
-    <label for="valide">Valide</label>
+  </label>
+  <label class="check" for="valide">
     <input id="valide" type="checkbox" name="estValide" ngModel>
-  </p>
-  <p role="alert" *ngIf="error">{{ error }}</p>
-  <button class="btn btn-primary" type="submit" [disabled]="form.invalid">Ajouter</button>
+    Réservation déjà validée
+  </label>
+  <div class="form-actions">
+    <button class="button" type="submit" [disabled]="form.invalid || saving">{{ saving ? 'Enregistrement…' : 'Ajouter' }}</button>
+    <a class="button quiet" routerLink="/reservation/afficherReservation">Annuler</a>
+  </div>
 </form>

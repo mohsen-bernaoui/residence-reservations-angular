@@ -1,19 +1,55 @@
-<p role="alert" *ngIf="error">{{ error }}</p>
-<table class="table">
-  <thead>
-    <tr>
-      <th scope="col">Id</th>
-      <th scope="col">Année universitaire</th>
-      <th scope="col">Valide</th>
-      <th scope="col">Action</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let reservation of reservations">
-      <td>{{ reservation.idReservation }}</td>
-      <td>{{ reservation.anneeUniversitaire | date: 'mediumDate' }}</td>
-      <td>{{ reservation.estValide ? 'Oui' : 'Non' }}</td>
-      <td><button class="btn btn-outline-secondary" type="button" (click)="remove(reservation.idReservation)">Supprimer</button></td>
-    </tr>
-  </tbody>
-</table>
+<div class="page-head">
+  <div>
+    <h1>Réservations</h1>
+    <p>Les réservations de chambres par année universitaire.</p>
+  </div>
+  <a class="button" routerLink="/reservation/ajouterReservation">Nouvelle réservation</a>
+</div>
+
+<div class="alert" role="alert" *ngIf="error">
+  <span>{{ error }}</span>
+  <button class="button quiet small" type="button" (click)="load()">Réessayer</button>
+</div>
+
+<p class="empty" role="status" *ngIf="loading">Chargement des réservations…</p>
+
+<ng-container *ngIf="!loading && reservations.length">
+  <div class="stats">
+    <div class="card"><strong>{{ reservations.length }}</strong><span>Au total</span></div>
+    <div class="card"><strong>{{ validCount }}</strong><span>Validées</span></div>
+    <div class="card"><strong>{{ reservations.length - validCount }}</strong><span>En attente</span></div>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">N°</th>
+          <th scope="col">Année universitaire</th>
+          <th scope="col">Statut</th>
+          <th scope="col"><span class="sr-only">Action</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let reservation of reservations">
+          <td>{{ reservation.idReservation }}</td>
+          <td>{{ reservation.anneeUniversitaire | date: 'mediumDate' }}</td>
+          <td>
+            <span class="badge" [class.ok]="reservation.estValide" [class.wait]="!reservation.estValide">
+              {{ reservation.estValide ? 'Validée' : 'En attente' }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="button quiet small" type="button" (click)="remove(reservation.idReservation)"
+                    [attr.aria-label]="'Supprimer la réservation ' + reservation.idReservation">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-container>
+
+<div class="card empty" *ngIf="!loading && !error && !reservations.length">
+  <p>Aucune réservation pour le moment.</p>
+  <a class="button" routerLink="/reservation/ajouterReservation">Créer la première</a>
+</div>

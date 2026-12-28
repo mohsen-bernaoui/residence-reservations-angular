@@ -9,15 +9,21 @@ import { ReservationService } from '../service/reservation.service';
   styleUrls: ['./ajout-reservation.component.css']
 })
 export class AjoutReservationComponent {
+  saving = false;
   error = '';
 
   constructor(private service: ReservationService, private router: Router) {}
 
   add(form: NgForm): void {
     const { anneeUniversitaire, estValide } = form.value;
+    this.saving = true;
+    this.error = '';
     this.service.add({ idReservation: 0, anneeUniversitaire, estValide: !!estValide }).subscribe({
       next: () => this.router.navigate(['/reservation/afficherReservation']),
-      error: () => (this.error = "La réservation n'a pas pu être enregistrée.")
+      error: () => {
+        this.error = "La réservation n'a pas pu être enregistrée.";
+        this.saving = false;
+      }
     });
   }
 }

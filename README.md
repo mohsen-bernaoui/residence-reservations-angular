@@ -4,6 +4,8 @@ A university exercise in Angular 15: list, add and delete residence reservations
 
 ![The reservation list, with invented rows](docs/list.png)
 
+![Adding a reservation](docs/add.png)
+
 ```bash
 npm ci
 npm start

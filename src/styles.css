@@ -1,1 +1,73 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --ink: #1f2430;
+  --muted: #5b6272;
+  --paper: #f7f5f1;
+  --card: #ffffff;
+  --line: #e4dfd6;
+  --brand: #8f3b1b;
+  --brand-dark: #6f2d14;
+  --ok: #1d6b45;
+  --ok-bg: #e4f2ea;
+  --wait: #7a5300;
+  --wait-bg: #fbefcf;
+  --error: #a12222;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--paper); color: var(--ink); }
+a { color: var(--brand); }
+h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+.topbar { background: var(--ink); color: #fff; }
+.topbar nav { max-width: 60rem; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding: 0.75rem 1.25rem; }
+.brand { margin-right: auto; font-weight: 700; font-size: 1.15rem; color: #fff; text-decoration: none; }
+.topbar .tab { color: #d5d8e0; text-decoration: none; padding: 0.35rem 0; border-bottom: 2px solid transparent; }
+.topbar .tab.active { color: #fff; border-color: #f0a271; }
+
+main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.page-head p { margin: 0.25rem 0 0; color: var(--muted); }
+
+.button { display: inline-block; border: 1px solid var(--brand); border-radius: 0.5rem; background: var(--brand); color: #fff; padding: 0.55rem 1rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--brand-dark); }
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+.button.quiet { background: transparent; color: var(--brand); }
+.button.quiet:hover { background: #f4e7e0; }
+.button.small { padding: 0.3rem 0.7rem; font-size: 0.875rem; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+.stats div { padding: 0.9rem 1rem; }
+.stats strong { display: block; font-size: 1.75rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--muted); font-size: 0.875rem; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 0.875rem; color: var(--muted); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+td.actions { text-align: right; }
+
+.badge { display: inline-block; border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.8125rem; font-weight: 600; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.wait { background: var(--wait-bg); color: var(--wait); }
+
+.empty { padding: 2.5rem 1rem; text-align: center; color: var(--muted); }
+.alert { border: 1px solid var(--error); border-radius: 0.5rem; color: var(--error); background: #fbeaea; padding: 0.75rem 1rem; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+
+.form { max-width: 28rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.form label { font-weight: 600; }
+.form input[type="date"] { display: block; width: 100%; margin-top: 0.35rem; padding: 0.55rem 0.7rem; font: inherit; border: 1px solid #c9c2b6; border-radius: 0.5rem; }
+.check { display: flex; align-items: center; gap: 0.6rem; }
+.check input { width: 1.15rem; height: 1.15rem; accent-color: var(--brand); }
+.form-actions { display: flex; gap: 0.75rem; }
+
+@media (max-width: 30rem) {
+  .stats { grid-template-columns: 1fr; }
+  th, td { padding: 0.6rem 0.4rem; font-size: 0.875rem; white-space: normal; }
+  .button.small { padding: 0.3rem 0.45rem; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
